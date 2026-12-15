@@ -1,0 +1,3 @@
+theme: jekyll-theme-minimal
+title: BrowserMind AI
+description: On-device Chrome Built-in AI assistant with optional BYOK OpenAI, Anthropic, Gemini & custom HTTPS support.
