@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — BrowserMind AI</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --ink: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --accent: #1a73e8;
+      --warn-bg: #fef7e0;
+      --warn-ink: #7c4a03;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111317;
+        --surface: #1a1d24;
+        --ink: #e8eaed;
+        --muted: #9aa0a6;
+        --border: #30343f;
+        --accent: #8ab4f8;
+        --warn-bg: #2c2414;
+        --warn-ink: #fdd663;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--surface);
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .notice {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy for BrowserMind AI</h1>
+      <p class="meta">
+        Extension: BrowserMind AI (Chrome Manifest V3) &middot; Effective Date: December 15, 2026
+      </p>
+    </header>
+
+    <p>
+      BrowserMind AI is a Chrome browser extension that helps you summarize pages, explain code,
+      rewrite text, translate selections, and ask questions about the active browser tab.
+      This Privacy Policy describes what data the extension accesses, how it is stored, and when
+      it is transmitted.
+    </p>
+
+    <h2>1. No Developer Backend, Telemetry, or Tracking</h2>
+    <p>
+      BrowserMind AI does not operate a developer-hosted backend server. The extension does not
+      collect analytics, usage telemetry, crash reports, advertising identifiers, cookies, or
+      browsing history logs.
+    </p>
+
+    <h2>2. Data Accessed by the Extension</h2>
+    <ul>
+      <li>
+        <strong>Active Tab Content (User-Initiated Only):</strong> When you open the BrowserMind AI
+        popup on a tab, the extension uses Chrome's <code>activeTab</code> and
+        <code>scripting</code> permissions to read the current tab's title, URL, hostname, declared
+        page language, visible text content, code blocks, and any text you selected on the page.
+      </li>
+      <li>
+        <strong>Floating Selection Button:</strong> On <code>http://</code> and <code>https://</code>
+        pages, a content script checks locally inside your browser whether highlighted text is at
+        least 3 characters long so it can position the floating action button. It does not extract
+        full page text, record selections, or send data over the network.
+      </li>
+      <li>
+        <strong>User Prompts &amp; Settings:</strong> Questions you type, optional custom response
+        guidelines, popup layout preference, and optional external API provider settings (API key,
+        model name, and HTTPS base URL) if you configure Bring Your Own Key (BYOK).
+      </li>
+    </ul>
+
+    <h2>3. How Data Is Processed (On-Device Default vs. Optional BYOK)</h2>
+    <div class="card">
+      <p><strong>Default Mode — Chrome Built-in AI (On-Device):</strong></p>
+      <p style="margin-bottom:0;">
+        By default, BrowserMind AI uses Chrome Built-in AI APIs (<code>LanguageModel</code>,
+        <code>Summarizer</code>, <code>LanguageDetector</code>, <code>Rewriter</code>, and
+        <code>Translator</code>) running locally inside your browser. In this mode, zero page
+        content, selections, or prompts are transmitted over the network by the extension.
+      </p>
+    </div>
+
+    <div class="card">
+      <p><strong>Optional Mode — Bring Your Own Key (BYOK External Providers):</strong></p>
+      <p>
+        If you choose an external AI provider in Settings and enter your own API key, BrowserMind AI
+        sends your active-tab text (or selected text), your prompt, your custom guidelines, and up to
+        4 recent conversation turns directly over HTTPS from your browser to the API endpoint you
+        selected:
+      </p>
+      <ul style="margin-bottom:0;">
+        <li>OpenAI (<code>https://api.openai.com/v1/chat/completions</code>)</li>
+        <li>Anthropic Claude (<code>https://api.anthropic.com/v1/messages</code>)</li>
+        <li>Google Gemini (<code>https://generativelanguage.googleapis.com/v1beta</code>)</li>
+        <li>Custom OpenAI-compatible <code>https://</code> endpoint configured by you</li>
+      </ul>
+    </div>
+    <p>
+      External BYOK transmissions occur only when you have configured an external provider and
+      explicitly trigger an AI action or question. Data sent to an external provider is governed by
+      that provider's own privacy policy and terms.
+    </p>
+
+    <h2>4. Local Browser Storage &amp; Data Retention</h2>
+    <ul>
+      <li>
+        <strong>Ephemeral Session Storage (<code>chrome.storage.session</code>):</strong> Holds your
+        active-tab conversation turns, prompt draft, tab ID, normalized URL (hash stripped), and
+        custom response guidelines in memory only. Conversation data is cleared automatically when
+        you switch tabs, navigate to a different URL, close the tab, restart Chrome, or click
+        <strong>Clear</strong>.
+      </li>
+      <li>
+        <strong>On-Device Persistent Storage (<code>chrome.storage.local</code>):</strong> Stores only
+        your popup width preference and your optional BYOK configuration (provider, API key, model,
+        and HTTPS base URL) locally on your device. You can delete your stored API key at any time
+        with the <strong>Clear API key</strong> button in Settings, or remove all stored data by
+        uninstalling the extension.
+      </li>
+      <li>
+        <strong>No Other Browser Storage:</strong> BrowserMind AI does not store data in
+        <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>, or browser
+        cookies.
+      </li>
+    </ul>
+
+    <h2>5. Chrome Web Store Limited Use Disclosure</h2>
+    <p>
+      BrowserMind AI's use and transfer to any other app of information received from Google APIs or
+      accessed through Chrome extension permissions adheres to the
+      <a href="https://developer.chrome.com/docs/webstore/program-policies/" rel="noopener noreferrer">
+        Chrome Web Store User Data Policy
+      </a>, including the Limited Use requirements:
+    </p>
+    <ul>
+      <li>
+        Data is used strictly to provide and improve the user-facing AI page-analysis and
+        writing-assistance features initiated by the user.
+      </li>
+      <li>We do not sell user data to third parties.</li>
+      <li>
+        We do not transfer user data to third parties, except directly to the external AI provider
+        explicitly configured and invoked by you in BYOK mode.
+      </li>
+      <li>
+        We do not use user data for personalized advertising, marketing, or determining
+        creditworthiness or lending eligibility.
+      </li>
+      <li>
+        Because BrowserMind AI has no developer backend, developer personnel never receive or read
+        your browsing content, prompts, or API keys.
+      </li>
+    </ul>
+
+    <h2>6. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy or BrowserMind AI, contact the developer at:
+      <a href="mailto:support@example.com">support@example.com</a>
+    </p>
+
+    <footer>
+      BrowserMind AI &middot; Standalone Privacy Policy Page
+    </footer>
+  </main>
+</body>
+</html>
